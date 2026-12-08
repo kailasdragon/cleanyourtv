@@ -4140,4 +4140,35 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
                 return getString(R.string.card_state_new);
         }
     }
+
+    private StereoVuMeterView vuMeterView;
+
+    @Override
+    protected void onPostCreate(android.os.Bundle savedInstanceState) {
+        super.onPostCreate(savedInstanceState);
+        android.view.ViewGroup root = findViewById(android.R.id.content);
+        vuMeterView = new StereoVuMeterView(this);
+        vuMeterView.setFocusable(false);
+        vuMeterView.setClickable(false);
+        android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(
+            android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
+            110,
+            android.view.Gravity.TOP | android.view.Gravity.CENTER_HORIZONTAL
+        );
+        lp.topMargin = 24;
+        root.addView(vuMeterView, lp);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (vuMeterView != null) vuMeterView.startAudio();
+    }
+
+    @Override
+    protected void onPause() {
+        if (vuMeterView != null) vuMeterView.stopAudio();
+        super.onPause();
+    }
+
 }
