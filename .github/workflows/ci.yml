@@ -76,10 +76,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: launcher-apk
-          path: launcher/app/build/outputs/apk/*/*.apk
-
-      - name: Upload Launcher APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: launcher-apk
           path: launcher/app/build/outputs/apk/debug/*.apk

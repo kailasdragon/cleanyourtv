@@ -95,9 +95,6 @@ import java.util.Set;
  * tvOS style home: black, a pinned dock row, an app grid, and one glass highlight that springs between tiles.
  */
 public class MainActivity extends Activity implements AppAdapter.TileListener {
-    private StereoVuMeterView vuMeterView;
-    private StereoVuMeterView vuMeterView;
-    private StereoVuMeterView vuMeterView;
     @Override
     protected void attachBaseContext(android.content.Context base) {
         super.attachBaseContext(LauncherLocale.wrap(base));   // locale
@@ -461,50 +458,20 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     private java.util.Map<Integer, String> homeHoldAppKeys = java.util.Collections.emptyMap();
 
     @Override
+    private StereoVuMeterView vuMeterView;
+
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         try {
-            android.view.ViewGroup root = findViewById(android.R.id.content);
+            ViewGroup root = findViewById(android.R.id.content);
             vuMeterView = new StereoVuMeterView(this);
             vuMeterView.setFocusable(false);
             vuMeterView.setClickable(false);
             android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(
-                android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
-                110,
-                android.view.Gravity.TOP | android.view.Gravity.CENTER_HORIZONTAL
-            );
+                ViewGroup.LayoutParams.MATCH_PARENT, 110, Gravity.TOP | Gravity.CENTER_HORIZONTAL);
             lp.topMargin = 24;
             root.addView(vuMeterView, lp);
         } catch (Throwable ignored) {}
-
-        try {
-            android.view.ViewGroup root = findViewById(android.R.id.content);
-            vuMeterView = new StereoVuMeterView(this);
-            vuMeterView.setFocusable(false);
-            vuMeterView.setClickable(false);
-            android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(
-                android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
-                110,
-                android.view.Gravity.TOP | android.view.Gravity.CENTER_HORIZONTAL
-            );
-            lp.topMargin = 24;
-            root.addView(vuMeterView, lp);
-        } catch (Throwable ignored) {}
-
-        try {
-            android.view.ViewGroup root = findViewById(android.R.id.content);
-            vuMeterView = new StereoVuMeterView(this);
-            vuMeterView.setFocusable(false);
-            vuMeterView.setClickable(false);
-            android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(
-                android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
-                110,
-                android.view.Gravity.TOP | android.view.Gravity.CENTER_HORIZONTAL
-            );
-            lp.topMargin = 24;
-            root.addView(vuMeterView, lp);
-        } catch (Throwable ignored) {}
-
         setContentView(R.layout.activity_main);
         density = getResources().getDisplayMetrics().density;
         // config.xml, overlaid by config.json from a pushed theme (see Config and tools/theme.sh).
@@ -1153,8 +1120,6 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     protected void onResume() {
         super.onResume();
         if (vuMeterView != null) vuMeterView.startAudio();
-        if (vuMeterView != null) vuMeterView.startAudio();
-        if (vuMeterView != null) vuMeterView.startAudio();
         resumed = true;
         inFront = true;
         // A festival that started or ended while Home was in the background: rebuild with or without it.
@@ -1372,8 +1337,6 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     @Override
     protected void onPause() {
         super.onPause();
-        if (vuMeterView != null) vuMeterView.stopAudio();
-        if (vuMeterView != null) vuMeterView.stopAudio();
         if (vuMeterView != null) vuMeterView.stopAudio();
         resumed = false;
         inFront = false;
@@ -4191,35 +4154,4 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
                 return getString(R.string.card_state_new);
         }
     }
-
-    private StereoVuMeterView vuMeterView;
-
-    @Override
-    protected void onPostCreate(android.os.Bundle savedInstanceState) {
-        super.onPostCreate(savedInstanceState);
-        android.view.ViewGroup root = findViewById(android.R.id.content);
-        vuMeterView = new StereoVuMeterView(this);
-        vuMeterView.setFocusable(false);
-        vuMeterView.setClickable(false);
-        android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(
-            android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
-            110,
-            android.view.Gravity.TOP | android.view.Gravity.CENTER_HORIZONTAL
-        );
-        lp.topMargin = 24;
-        root.addView(vuMeterView, lp);
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        if (vuMeterView != null) vuMeterView.startAudio();
-    }
-
-    @Override
-    protected void onPause() {
-        if (vuMeterView != null) vuMeterView.stopAudio();
-        super.onPause();
-    }
-
 }

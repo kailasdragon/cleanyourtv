@@ -9,7 +9,7 @@ import android.media.audiofx.Visualizer;
 import android.view.View;
 
 @SuppressWarnings({"MissingPermission", "deprecation"})
-public class StereoVuMeterView extends View {
+public final class StereoVuMeterView extends View {
     private Visualizer visualizer;
     private float leftLevel = 0f, rightLevel = 0f, leftPeak = 0f, rightPeak = 0f;
     private int peakHoldL = 0, peakHoldR = 0;
@@ -20,7 +20,7 @@ public class StereoVuMeterView extends View {
 
     public StereoVuMeterView(Context context) {
         super(context);
-        labelPaint.setColor(Color.argb(175, 215, 225, 240));
+        labelPaint.setColor(Color.argb(185, 220, 230, 245));
         labelPaint.setTextSize(22f);
         labelPaint.setFakeBoldText(true);
     }
@@ -48,15 +48,12 @@ public class StereoVuMeterView extends View {
                     float tR = Math.min(1f, sumR * 1.45f);
                     leftLevel = tL > leftLevel ? tL : leftLevel * 0.78f;
                     rightLevel = tR > rightLevel ? tR : rightLevel * 0.78f;
-
                     if (leftLevel >= leftPeak) { leftPeak = leftLevel; peakHoldL = 18; }
                     else if (peakHoldL > 0) peakHoldL--;
                     else leftPeak = Math.max(0f, leftPeak - 0.03f);
-
                     if (rightLevel >= rightPeak) { rightPeak = rightLevel; peakHoldR = 18; }
                     else if (peakHoldR > 0) peakHoldR--;
                     else rightPeak = Math.max(0f, rightPeak - 0.03f);
-
                     postInvalidateOnAnimation();
                 }
                 @Override
@@ -69,10 +66,7 @@ public class StereoVuMeterView extends View {
 
     public void stopAudio() {
         try {
-            if (visualizer != null) {
-                visualizer.setEnabled(false);
-                visualizer.release();
-            }
+            if (visualizer != null) { visualizer.setEnabled(false); visualizer.release(); }
         } catch (Throwable ignored) {}
         visualizer = null;
     }
@@ -82,14 +76,9 @@ public class StereoVuMeterView extends View {
         super.onDraw(canvas);
         float w = getWidth(), h = getHeight();
         if (w <= 0f || h <= 0f) return;
-        float padX = w * 0.14f;
-        float barAreaW = w - padX * 2f - 44f;
-        float segGap = 6f;
-        float segW = (barAreaW - segGap * (segments - 1)) / segments;
-        float barH = 14f;
-        float topY = h * 0.30f;
-        float botY = topY + barH + 12f;
-
+        float padX = w * 0.14f, barAreaW = w - padX * 2f - 44f, segGap = 6f;
+        float segW = (barAreaW - segGap * (segments - 1)) / segments, barH = 14f;
+        float topY = h * 0.30f, botY = topY + barH + 12f;
         canvas.drawText("L", padX, topY + barH - 1f, labelPaint);
         canvas.drawText("R", padX, botY + barH - 1f, labelPaint);
         drawChannel(canvas, padX + 36f, topY, segW, barH, segGap, leftLevel, leftPeak);
@@ -97,8 +86,7 @@ public class StereoVuMeterView extends View {
     }
 
     private void drawChannel(Canvas canvas, float startX, float y, float segW, float segH, float gap, float level, float peak) {
-        int activeCount = (int) (level * segments);
-        int peakIdx = (int) (peak * (segments - 1));
+        int activeCount = (int) (level * segments), peakIdx = (int) (peak * (segments - 1));
         for (int i = 0; i < segments; i++) {
             float x = startX + i * (segW + gap);
             rect.set(x, y, x + segW, y + segH);
