@@ -96,6 +96,7 @@ import java.util.Set;
  */
 public class MainActivity extends Activity implements AppAdapter.TileListener {
     private StereoVuMeterView vuMeterView;
+    private StereoVuMeterView vuMeterView;
     @Override
     protected void attachBaseContext(android.content.Context base) {
         super.attachBaseContext(LauncherLocale.wrap(base));   // locale
@@ -461,6 +462,20 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        try {
+            android.view.ViewGroup root = findViewById(android.R.id.content);
+            vuMeterView = new StereoVuMeterView(this);
+            vuMeterView.setFocusable(false);
+            vuMeterView.setClickable(false);
+            android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(
+                android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
+                110,
+                android.view.Gravity.TOP | android.view.Gravity.CENTER_HORIZONTAL
+            );
+            lp.topMargin = 24;
+            root.addView(vuMeterView, lp);
+        } catch (Throwable ignored) {}
+
         try {
             android.view.ViewGroup root = findViewById(android.R.id.content);
             vuMeterView = new StereoVuMeterView(this);
@@ -1123,6 +1138,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     protected void onResume() {
         super.onResume();
         if (vuMeterView != null) vuMeterView.startAudio();
+        if (vuMeterView != null) vuMeterView.startAudio();
         resumed = true;
         inFront = true;
         // A festival that started or ended while Home was in the background: rebuild with or without it.
@@ -1340,6 +1356,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     @Override
     protected void onPause() {
         super.onPause();
+        if (vuMeterView != null) vuMeterView.stopAudio();
         if (vuMeterView != null) vuMeterView.stopAudio();
         resumed = false;
         inFront = false;
