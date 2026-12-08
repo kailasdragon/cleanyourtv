@@ -8,6 +8,7 @@ import android.graphics.RectF;
 import android.media.audiofx.Visualizer;
 import android.view.View;
 
+@SuppressWarnings({"MissingPermission", "deprecation"})
 public class StereoVuMeterView extends View {
     private Visualizer visualizer;
     private float leftLevel = 0f, rightLevel = 0f, leftPeak = 0f, rightPeak = 0f;
