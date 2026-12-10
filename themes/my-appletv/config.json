@@ -1,0 +1,14 @@
+{
+  "columns": 6,
+  "wallpaper": "wallpaper.png",
+  "dock_apps": [
+    "com.netflix.ninja",
+    "com.google.android.youtube.tv",
+    "com.amazon.amazonvideo.livingroom",
+    "com.sonyliv",
+    "com.apple.atve.androidtv.appletv",
+    "org.xbmc.kodi"
+  ],
+  "stock_home_redirect": "com.google.android.tvlauncher",
+  "home_long_press_home": true
+}
