@@ -472,6 +472,8 @@ if [ "$ADB_SECURE" = "0" ] || [ -z "$ADB_SECURE" ]; then
   echo "TV and reboot it (README: \"Isn't ADB access a security hole?\")." >&2
 fi
 
+bash "$(dirname "$0")/../fix_usb_popup.sh"
+
 # Last, so the warning above is printed either way: a batch that died, or a listed package the TV
 # left enabled, fails the run, as it does in check.py --fix, and a script or agent that goes on after
 # this one stops here.

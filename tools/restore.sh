@@ -123,4 +123,5 @@ if [ -n "$WANT_HOME" ]; then
     FAILED=1
   fi
 fi
+bash "$(dirname "$0")/../fix_usb_popup.sh" --restore
 [ -z "$FAILED" ] || exit 1
